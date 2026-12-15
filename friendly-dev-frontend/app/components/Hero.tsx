@@ -8,7 +8,7 @@ type HeroProps = {
 
 const Hero: React.FC<HeroProps> = ({
   name = '[NAME]',
-  text = 'I build modern, user-friendly web and mobile applications using a variety of technologies and tools.',
+  text = 'Junior Full-Stack Developer based in Thessaloniki. I build web applications with React, Next.js, Node.js and MongoDB.',
 }) => {
   return (
     <header className='text-center py-20 px-4 bg-gray-900 text-white transition-colors duration-300'>
