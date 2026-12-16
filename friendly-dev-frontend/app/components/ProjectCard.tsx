@@ -2,6 +2,7 @@
 import type { Project } from "~/types";
 import { Link } from "react-router";
 import { formatDate } from "~/lib/formatDate";
+import TechBadges from "~/components/TechBadges";
 
 const ProjectCard = ({ project }: {project: Project} ) => {
   return (
@@ -24,6 +25,7 @@ const ProjectCard = ({ project }: {project: Project} ) => {
                 <p className="text-sm text-gray-300 mb-2">
                   {project.description}
                 </p>
+                <TechBadges items={project.techStack} limit={3} className="mb-3" />
                 <div className="flex justify-between items-center text-sm text-gray-400">
                     <span>{project.category}</span>
                     <span>{formatDate(project.date)}</span>
