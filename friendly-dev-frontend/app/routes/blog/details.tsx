@@ -2,7 +2,7 @@
 import type { Route } from './+types/details';
 import type { StrapiResponse, StrapiPost, PostMeta } from '~/types';
 import { Link } from 'react-router';
-import { getApiUrl, getImageUrl } from '~/lib/api';
+import { getApiUrl, getImageUrl, getOgImageUrl } from '~/lib/api';
 import { formatDate } from '~/lib/formatDate';
 import { buildMeta, truncateDescription } from '~/lib/seo';
 
@@ -15,12 +15,12 @@ export function meta({ data, location }: Route.MetaArgs) {
       noIndex: true,
     });
   }
-  const { post } = data;
+  const { post, ogImage } = data;
   return buildMeta({
     title: `${post.title} – Athanasios Bogiannidis`,
     description: truncateDescription(post.excerpt),
     path: `/blog/${post.slug}`,
-    image: post.image,
+    image: ogImage,
     type: 'article',
   });
 }
@@ -54,7 +54,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     image: getImageUrl(item.image?.url),
   };
 
-  return { post, body: item.body };
+  return { post, body: item.body, ogImage: getOgImageUrl(item.image) };
 }
 
 const BlogPostDetailsPage = ({ loaderData }: Route.ComponentProps) => {
