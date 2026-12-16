@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { FaArrowRight, FaArrowUp, FaDownload, FaLaptopCode } from 'react-icons/fa';
-import { CV, EMAIL, SOCIAL_LINKS } from '~/lib/socials';
+import { CV, SOCIAL_LINKS } from '~/lib/socials';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -8,7 +8,7 @@ const Footer = () => {
   const showCta = useLocation().pathname !== '/contact';
 
   return (
-    <footer className='relative mt-12 overflow-hidden bg-gray-900 border-t border-gray-800'>
+    <footer className='relative mt-8 overflow-hidden bg-gray-900 border-t border-gray-800'>
       {/* Gradient accent line + soft glow */}
       <div className='absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent' />
       <div className='pointer-events-none absolute -top-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-blue-600/10 blur-3xl' />
@@ -57,23 +57,17 @@ const Footer = () => {
         )}
 
         {/* Brand + Connect */}
-        <div className='py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-8'>
-          <div>
-            <Link to='/' className='inline-flex items-center gap-2 text-lg font-bold text-blue-300'>
-              <FaLaptopCode className='text-blue-400 text-xl' />
-              Sakis Dev Lab
-            </Link>
-            <p className='mt-2 text-sm text-gray-400 max-w-sm leading-relaxed'>
-              Junior Full-Stack Developer based in Thessaloniki, Greece. Building web
-              applications with React, Next.js, Node.js and MongoDB.
-            </p>
-          </div>
+        <div className='py-6 flex flex-col sm:flex-row items-center justify-between gap-4'>
+          <Link to='/' className='inline-flex items-center gap-2 text-lg font-bold text-blue-300'>
+            <FaLaptopCode className='text-blue-400 text-xl' />
+            Sakis Dev Lab
+          </Link>
 
-          <div className='sm:text-right'>
-            <h3 className='text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3'>
+          <div className='flex items-center gap-4'>
+            <h3 className='text-xs font-semibold uppercase tracking-wider text-gray-500'>
               Connect
             </h3>
-            <ul className='flex gap-3 sm:justify-end'>
+            <ul className='flex gap-3'>
               {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => {
                 const external = href.startsWith('http');
                 return (
@@ -91,12 +85,6 @@ const Footer = () => {
                 );
               })}
             </ul>
-            <a
-              href={`mailto:${EMAIL}`}
-              className='mt-3 inline-block text-sm text-gray-400 hover:text-blue-400 transition break-all'
-            >
-              {EMAIL}
-            </a>
           </div>
         </div>
 
