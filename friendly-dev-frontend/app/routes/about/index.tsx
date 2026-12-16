@@ -4,6 +4,7 @@
 
 import type { Route } from "./+types/index";
 import { buildMeta } from "~/lib/seo";
+import TechBadge from "~/components/TechBadge";
 import { FaCode, FaServer, FaDatabase, FaTools, FaRobot, FaPuzzlePiece } from "react-icons/fa";
 
 export function meta({}: Route.MetaArgs) {
@@ -99,12 +100,7 @@ const AboutPage = () => {
             </h3>
             <ul className='flex flex-wrap gap-2 text-sm'>
               {items.map((tech) => (
-                <li
-                  key={tech}
-                  className='bg-gray-700/70 text-gray-200 border border-gray-600/50 px-3 py-1 rounded-md transition hover:border-blue-500/60 hover:text-white'
-                >
-                  {tech}
-                </li>
+                <TechBadge key={tech} name={tech} size='md' />
               ))}
             </ul>
           </div>
