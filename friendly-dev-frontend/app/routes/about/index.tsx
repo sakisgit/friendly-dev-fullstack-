@@ -29,7 +29,7 @@ const techGroups = [
   {
     title: 'Databases',
     icon: FaDatabase,
-    items: ['MongoDB', 'Mongoose', 'SQL', 'MySQL'],
+    items: ['MongoDB', 'Mongoose', 'SQL', 'MySQL', 'Supabase'],
   },
   {
     title: 'Tools',

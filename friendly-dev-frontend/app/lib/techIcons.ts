@@ -17,7 +17,6 @@ import {
   SiMapbox,
   SiMongodb,
   SiMongoose,
-  SiMysql,
   SiNextdotjs,
   SiNodedotjs,
   SiNpm,
@@ -25,15 +24,19 @@ import {
   SiReactquery,
   SiReactrouter,
   SiStrapi,
+  SiSupabase,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
   SiVite,
   SiVitest,
 } from "react-icons/si";
-// Not available in Simple Icons (trademark removals), so taken from other react-icons sets.
+// Not available (or not legible at 14px) in Simple Icons, so taken from other react-icons sets.
 import { VscVscode } from "react-icons/vsc";
 import { FaJava } from "react-icons/fa";
+import { GrMysql } from "react-icons/gr";
+import { TbSql } from "react-icons/tb";
+import CursorIcon from "~/components/CursorIcon";
 
 export type TechIcon = { icon: IconType; color: string };
 
@@ -60,7 +63,9 @@ const TECH_ICONS: Record<string, TechIcon> = {
   strapi: { icon: SiStrapi, color: "#8E8BFF" }, // brand #4945FF, lightened
   mongodb: { icon: SiMongodb, color: "#47A248" },
   mongoose: { icon: SiMongoose, color: "#E05A5A" }, // brand #880000, lightened
-  mysql: { icon: SiMysql, color: "#4479A1" },
+  mysql: { icon: GrMysql, color: "#4FB3D9" }, // brand #4479A1, lightened
+  sql: { icon: TbSql, color: "#60A5FA" },
+  supabase: { icon: SiSupabase, color: "#3FCF8E" },
   git: { icon: SiGit, color: "#F05032" },
   github: { icon: SiGithub, color: WHITE },
   vscode: { icon: VscVscode, color: "#007ACC" },
@@ -72,6 +77,7 @@ const TECH_ICONS: Record<string, TechIcon> = {
   mapbox: { icon: SiMapbox, color: WHITE },
   leaflet: { icon: SiLeaflet, color: "#199900" },
   claude: { icon: SiClaude, color: "#D97757" },
+  cursor: { icon: CursorIcon, color: WHITE },
   c: { icon: SiC, color: "#A8B9CC" },
   "c++": { icon: SiCplusplus, color: "#4F9BE0" }, // brand #00599C, lightened
   java: { icon: FaJava, color: "#F89820" },
