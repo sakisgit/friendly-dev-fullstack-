@@ -5,7 +5,7 @@
 import type { Route } from "./+types/index";
 import { buildMeta } from "~/lib/seo";
 import TechBadge from "~/components/TechBadge";
-import { FaCode, FaServer, FaDatabase, FaTools, FaRobot, FaPuzzlePiece } from "react-icons/fa";
+import { LuCode, LuServer, LuDatabase, LuWrench, LuSparkles, LuLayers } from "react-icons/lu";
 
 export function meta({}: Route.MetaArgs) {
   return buildMeta({
@@ -18,32 +18,38 @@ export function meta({}: Route.MetaArgs) {
 const techGroups = [
   {
     title: 'Frontend',
-    icon: FaCode,
+    icon: LuCode,
+    color: '#60A5FA',
     items: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'React', 'Next.js', 'React Router', 'TanStack Query', 'Tailwind CSS', 'Bootstrap', 'Chart.js', 'Framer Motion'],
   },
   {
     title: 'Backend',
-    icon: FaServer,
+    icon: LuServer,
+    color: '#34D399',
     items: ['Node.js', 'Express.js', 'REST APIs', 'NextAuth', 'Strapi CMS'],
   },
   {
     title: 'Databases',
-    icon: FaDatabase,
+    icon: LuDatabase,
+    color: '#A78BFA',
     items: ['MongoDB', 'Mongoose', 'SQL', 'MySQL', 'Supabase'],
   },
   {
     title: 'Tools',
-    icon: FaTools,
-    items: ['Git', 'GitHub', 'VS Code', 'npm', 'Vite', 'Vercel', 'Cloudinary', 'Mapbox'],
+    icon: LuWrench,
+    color: '#FBBF24',
+    items: ['Git', 'GitHub', 'GitHub Desktop', 'VS Code', 'npm', 'Vite', 'Vercel', 'Cloudinary', 'Mapbox'],
   },
   {
     title: 'AI Tools',
-    icon: FaRobot,
+    icon: LuSparkles,
+    color: '#F472B6',
     items: ['Claude', 'Cursor'],
   },
   {
     title: 'Also familiar with',
-    icon: FaPuzzlePiece,
+    icon: LuLayers,
+    color: '#22D3EE',
     items: ['React Native', 'C', 'C++', 'Java'],
   },
 ];
@@ -89,15 +95,31 @@ const AboutPage = () => {
       {/* Tech Stack */}
       <h2 className='text-2xl font-semibold text-white mb-4'>🚀 Tech I Use</h2>
       <div className='grid gap-5 md:grid-cols-2'>
-        {techGroups.map(({ title, icon: Icon, items }) => (
+        {techGroups.map(({ title, icon: Icon, color, items }) => (
           <div
             key={title}
             className='bg-gray-800/60 border border-gray-700 rounded-lg p-5 transition hover:border-gray-600'
           >
-            <h3 className='flex items-center gap-2 text-base font-semibold text-blue-400 mb-4'>
-              <Icon className='text-lg' />
-              {title}
-            </h3>
+            <div className='flex items-center gap-3 mb-4'>
+              <span
+                aria-hidden
+                className='flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border'
+                style={{
+                  // Hex alpha suffixes: 47 ≈ 28%, 14 ≈ 8%, 59 ≈ 35%, 33 ≈ 20%
+                  background: `linear-gradient(135deg, ${color}47, ${color}14)`,
+                  borderColor: `${color}59`,
+                  boxShadow: `0 0 18px -2px ${color}33`,
+                }}
+              >
+                <Icon size={20} color={color} />
+              </span>
+              <div>
+                <h3 className='text-base font-bold text-white leading-tight'>{title}</h3>
+                <p className='text-xs text-gray-400'>
+                  {items.length} {items.length === 1 ? 'technology' : 'technologies'}
+                </p>
+              </div>
+            </div>
             <ul className='flex flex-wrap gap-2 text-sm'>
               {items.map((tech) => (
                 <TechBadge key={tech} name={tech} size='md' />
