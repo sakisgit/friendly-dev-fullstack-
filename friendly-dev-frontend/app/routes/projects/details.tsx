@@ -6,6 +6,24 @@ import { Link } from "react-router";
 import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 import InProgressBadge from "~/components/InProgressBadge";
 import TechBadges from "~/components/TechBadges";
+import { buildMeta, truncateDescription } from "~/lib/seo";
+
+export function meta({ data, location }: Route.MetaArgs) {
+    if (!data) {
+        return buildMeta({
+            title: "Project Not Found – Athanasios Bogiannidis",
+            description: "This project could not be found.",
+            path: location.pathname,
+            noIndex: true,
+        });
+    }
+    return buildMeta({
+        title: `${data.title} – Athanasios Bogiannidis`,
+        description: truncateDescription(data.description),
+        path: `/projects/${data.documentId}`,
+        image: data.image,
+    });
+}
 
 export async function loader({
     request, 
