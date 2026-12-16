@@ -51,7 +51,7 @@ const ProjectsPage = ({ loaderData }: Route.ComponentProps ) => {
   
   const [selectedCategory, setSelectedCategory]= useState('All');
   const [currentPage, setCurrentPage]= useState(1);
-  const projectsPerPage = 10;
+  const projectsPerPage = 9;
 
   const {projects }= loaderData as { projects: Project[] };
 
@@ -97,9 +97,9 @@ const ProjectsPage = ({ loaderData }: Route.ComponentProps ) => {
             ))}
         </div>
         <AnimatePresence mode='wait'>
-          <motion.div layout className='grid gap-6 sm:grid-cols-2'>
+          <motion.div layout className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
               {currentProjects.map((project) => (
-                <motion.div key={project.id} layout>
+                <motion.div key={project.id} layout className="h-full">
                 <ProjectCard project={project} />
                 </motion.div>
               ))}

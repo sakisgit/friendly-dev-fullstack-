@@ -1,3 +1,5 @@
+import TechBadge from '~/components/TechBadge';
+
 
 type TechBadgesProps = {
   items: string[];
@@ -12,12 +14,7 @@ const TechBadges = ({ items, limit, className = '' }: TechBadgesProps) => {
   return (
     <ul className={`flex flex-wrap gap-1.5 ${className}`}>
       {visible.map((tech) => (
-        <li
-          key={tech}
-          className='text-xs text-gray-300 bg-gray-700/50 border border-gray-600 px-2 py-0.5 rounded'
-        >
-          {tech}
-        </li>
+        <TechBadge key={tech} name={tech} size='sm' />
       ))}
     </ul>
   );
