@@ -34,3 +34,11 @@ export function parseHighlights(value?: string | null): string[] {
     .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
     .filter(Boolean);
 }
+
+/** Image for social previews: Cloudinary "large" format if present, otherwise the original. */
+export function getOgImageUrl(image?: {
+  url: string;
+  formats?: { large?: { url: string } };
+} | null): string {
+  return getImageUrl(image?.formats?.large?.url ?? image?.url);
+}

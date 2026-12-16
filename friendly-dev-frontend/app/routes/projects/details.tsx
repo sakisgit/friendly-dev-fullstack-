@@ -3,14 +3,32 @@ import type {Route} from "./+types/details";
 import type { Project, StrapiProject } from "~/types";
 import { FaArrowLeft, FaCheck, FaGithub } from "react-icons/fa";
 import { Link } from "react-router";
-import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
+import { getApiUrl, getImageUrl, getOgImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 import InProgressBadge from "~/components/InProgressBadge";
 import TechBadges from "~/components/TechBadges";
+import { buildMeta, truncateDescription } from "~/lib/seo";
+
+export function meta({ data, location }: Route.MetaArgs) {
+    if (!data) {
+        return buildMeta({
+            title: "Project Not Found – Athanasios Bogiannidis",
+            description: "This project could not be found.",
+            path: location.pathname,
+            noIndex: true,
+        });
+    }
+    return buildMeta({
+        title: `${data.title} – Athanasios Bogiannidis`,
+        description: truncateDescription(data.description),
+        path: `/projects/${data.documentId}`,
+        image: data.ogImage,
+    });
+}
 
 export async function loader({
     request, 
     params,
-}:Route.LoaderArgs):Promise<Project> {
+}:Route.LoaderArgs):Promise<Project & { ogImage: string }> {
     const apiUrl = getApiUrl();
     const documentId = params.documentId;
 
@@ -51,7 +69,7 @@ export async function loader({
         highlights: parseHighlights(p.highlights),
     };
 
-    return project;
+    return { ...project, ogImage: getOgImageUrl(p.image) };
 };
 
 export function HydrateFallback() {

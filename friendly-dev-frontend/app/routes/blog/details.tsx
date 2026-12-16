@@ -2,8 +2,28 @@
 import type { Route } from './+types/details';
 import type { StrapiResponse, StrapiPost, PostMeta } from '~/types';
 import { Link } from 'react-router';
-import { getApiUrl, getImageUrl } from '~/lib/api';
+import { getApiUrl, getImageUrl, getOgImageUrl } from '~/lib/api';
 import { formatDate } from '~/lib/formatDate';
+import { buildMeta, truncateDescription } from '~/lib/seo';
+
+export function meta({ data, location }: Route.MetaArgs) {
+  if (!data) {
+    return buildMeta({
+      title: 'Post Not Found – Athanasios Bogiannidis',
+      description: 'This post could not be found.',
+      path: location.pathname,
+      noIndex: true,
+    });
+  }
+  const { post, ogImage } = data;
+  return buildMeta({
+    title: `${post.title} – Athanasios Bogiannidis`,
+    description: truncateDescription(post.excerpt),
+    path: `/blog/${post.slug}`,
+    image: ogImage,
+    type: 'article',
+  });
+}
 
 export async function loader({ params }: Route.LoaderArgs) {
   const { slug } = params;
@@ -34,7 +54,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     image: getImageUrl(item.image?.url),
   };
 
-  return { post, body: item.body };
+  return { post, body: item.body, ogImage: getOgImageUrl(item.image) };
 }
 
 const BlogPostDetailsPage = ({ loaderData }: Route.ComponentProps) => {

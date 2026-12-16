@@ -27,7 +27,18 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
-export function meta({location}: Route.MetaArgs) {
+export function meta({ location, error }: Route.MetaArgs) {
+  if (error) {
+    const notFound = isRouteErrorResponse(error) && error.status === 404;
+    return buildMeta({
+      title: `${notFound ? "Page Not Found" : "Error"} – Athanasios Bogiannidis`,
+      description: notFound
+        ? "The page you're looking for doesn't exist."
+        : "Something went wrong while loading this page.",
+      path: location.pathname,
+      noIndex: true,
+    });
+  }
   return buildMeta({
     title: "Athanasios Bogiannidis – Junior Full-Stack Developer",
     description: "Junior full-stack developer in Thessaloniki building modern web apps with React, Next.js, Node.js and MongoDB.",
