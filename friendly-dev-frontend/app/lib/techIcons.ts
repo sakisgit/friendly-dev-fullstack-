@@ -68,6 +68,8 @@ const TECH_ICONS: Record<string, TechIcon> = {
   supabase: { icon: SiSupabase, color: "#3FCF8E" },
   git: { icon: SiGit, color: "#F05032" },
   github: { icon: SiGithub, color: WHITE },
+  // No dedicated GitHub Desktop logo in react-icons: octocat in the app icon's purple.
+  githubdesktop: { icon: SiGithub, color: "#A371F7" },
   vscode: { icon: VscVscode, color: "#007ACC" },
   npm: { icon: SiNpm, color: "#CB3837" },
   vite: { icon: SiVite, color: "#646CFF" },
