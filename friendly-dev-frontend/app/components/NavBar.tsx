@@ -1,7 +1,7 @@
 
 import {useState} from 'react';
 import {NavLink} from 'react-router';
-import { FaLaptopCode, FaTimes, FaBars } from 'react-icons/fa';
+import { FaTimes, FaBars } from 'react-icons/fa';
 
 const NavBar = () => {
     const [menuOpen, setMenuOpen]= useState(false);
@@ -16,11 +16,10 @@ const NavBar = () => {
             <NavLink 
                 to='/' 
                 className='flex items-center gap-2 text-lg font-bold text-blue-300'
+                aria-label='bogiannidis.gr – Home'
             >
-                <FaLaptopCode className='text-blue-400 text-xl cursor-pointer'/>
-                <span>
-                    Sakis Dev Lab
-                </span>
+                <img src='/favicon-48.png' alt='' width={32} height={32} />
+                <span className='font-mono font-bold text-white'>bogiannidis<span className='bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>.gr</span></span>
             </NavLink>
 
             {/* Desktop Nav */}
