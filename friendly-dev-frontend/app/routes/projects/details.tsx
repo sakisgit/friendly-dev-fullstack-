@@ -1,10 +1,11 @@
 
 import type {Route} from "./+types/details";
 import type { Project, StrapiProject } from "~/types";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaCheck, FaGithub } from "react-icons/fa";
 import { Link } from "react-router";
-import { getApiUrl, getImageUrl } from "~/lib/api";
+import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 import InProgressBadge from "~/components/InProgressBadge";
+import TechBadges from "~/components/TechBadges";
 
 export async function loader({
     request, 
@@ -45,6 +46,9 @@ export async function loader({
         category: p.category,
         featured: p.featured,
         inProgress: p.inProgress ?? false,
+        githubUrl: p.githubUrl ?? undefined,
+        techStack: parseTechStack(p.techStack),
+        highlights: parseHighlights(p.highlights),
     };
 
     return project;
@@ -86,13 +90,25 @@ const ProjectDetailsPage = ({loaderData}:Route.ComponentProps) => {
                         <h1 className="text-3xl font-bold text-blue-400">{project.title}</h1>
                         {project.inProgress && <InProgressBadge />}
                     </div>
-                    <p className="text-gray-300 text-sm mb-4">
+                    <p className="text-gray-300 text-sm mb-3">
                         {/* {new Date(project.date).toLocaleDateString('en-GB')} - {project.category} */}
                         {formatDate(project.date)} - {project.category}
                     </p>
-                    <p className="text-gray-200 mb-6 ">
+                    <TechBadges items={project.techStack} className="mb-5" />
+                    <p className="text-gray-200 mb-5">
                         {project.description}
                     </p>
+                    {project.highlights.length > 0 && (
+                        <ul className="space-y-2 mb-6">
+                            {project.highlights.slice(0, 3).map((item) => (
+                                <li key={item} className="flex items-start gap-2.5 text-gray-300">
+                                    <FaCheck className="mt-1.5 shrink-0 text-xs text-blue-400" aria-hidden />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                    <div className="flex flex-wrap gap-3">
                     {project.inProgress && !project.url ? (
                         <span className="inline-block text-gray-400 bg-gray-800 border border-gray-700 px-6 py-2 rounded cursor-default">
                             🚧 Live demo coming soon
@@ -107,6 +123,17 @@ const ProjectDetailsPage = ({loaderData}:Route.ComponentProps) => {
                             {project.inProgress ? 'View Early Preview →' : 'View Live Site →'}
                         </a>
                     )}
+                    {project.githubUrl && (
+                        <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-gray-200 border border-gray-600 hover:border-blue-400 hover:text-blue-400 px-6 py-2 rounded transition"
+                        >
+                            <FaGithub aria-hidden /> View Code
+                        </a>
+                    )}
+                    </div>
             </div>
         </div>
     </>

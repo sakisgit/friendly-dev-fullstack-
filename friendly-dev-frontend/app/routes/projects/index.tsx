@@ -5,7 +5,7 @@ import type { Project, StrapiProject, StrapiResponse } from '~/types';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
 import { AnimatePresence, motion } from 'framer-motion';
-import { getApiUrl, getImageUrl } from '~/lib/api';
+import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from '~/lib/api';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -34,6 +34,9 @@ export async function loader({ request }: Route.LoaderArgs): Promise<{ projects:
       category: item.category,
       featured: item.featured,
       inProgress: item.inProgress ?? false,
+      githubUrl: item.githubUrl ?? undefined,
+      techStack: parseTechStack(item.techStack),
+      highlights: parseHighlights(item.highlights),
     })).filter((project) => !project.inProgress);
 
     return { projects };
