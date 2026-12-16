@@ -51,8 +51,9 @@ export function buildMeta({
   return [
     { title },
     { name: "description", content: description },
-    ...(noIndex ? [{ name: "robots", content: "noindex" }] : []),
-    { tagName: "link", rel: "canonical", href: url },
+    ...(noIndex
+      ? [{ name: "robots", content: "noindex" }]
+      : [{ tagName: "link", rel: "canonical", href: url }]),
 
     { property: "og:type", content: type },
     { property: "og:site_name", content: SITE_NAME },

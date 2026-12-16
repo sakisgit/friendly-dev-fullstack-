@@ -1,11 +1,13 @@
 
 import type { Route } from "./+types";
+import { buildMeta } from "~/lib/seo";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab | Contact" },
-    { name: "description", content: "Custom website development" },
-  ];
+  return buildMeta({
+    title: "Contact – Athanasios Bogiannidis",
+    description: "Get in touch about job opportunities, collaborations or freelance work.",
+    path: "/contact",
+  });
 }
 
 const ContactPage = ({actionData}: Route.ComponentProps) => {

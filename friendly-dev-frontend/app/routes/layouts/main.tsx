@@ -1,14 +1,6 @@
 
 
 import { Outlet } from 'react-router';
-import type { Route } from '../about/+types';
-
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab" },
-    { name: "description", content: "Custom website development" },
-  ];
-}
 
 const MainLayout = () => {
   return (

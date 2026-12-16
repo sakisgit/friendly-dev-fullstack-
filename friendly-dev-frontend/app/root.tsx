@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { buildMeta } from "~/lib/seo";
 import "./app.css";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
@@ -26,11 +27,12 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab" },
-    { name: "description", content: "Custom website development" },
-  ];
+export function meta({location}: Route.MetaArgs) {
+  return buildMeta({
+    title: "Athanasios Bogiannidis – Junior Full-Stack Developer",
+    description: "Junior full-stack developer in Thessaloniki building modern web apps with React, Next.js, Node.js and MongoDB.",
+    path: location.pathname,
+  });
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {

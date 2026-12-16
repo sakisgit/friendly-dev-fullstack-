@@ -1,5 +1,6 @@
 
 import type { Route } from "./+types/index";
+import { buildMeta } from "~/lib/seo";
 import FeaturedProjects from "~/components/FeaturedProjects";
 import CurrentlyBuilding from "~/components/CurrentlyBuilding";
 import AboutPreview from "~/components/AboutPreview";
@@ -15,11 +16,11 @@ import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/a
 
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab" },
-    { name: "description", 
-      content: "Custom website development" },
-  ];
+  return buildMeta({
+    title: "Athanasios Bogiannidis – Junior Full-Stack Developer",
+    description: "Junior full-stack developer in Thessaloniki building modern web apps with React, Next.js, Node.js and MongoDB.",
+    path: "/",
+  });
 }
 
 export async function loader({

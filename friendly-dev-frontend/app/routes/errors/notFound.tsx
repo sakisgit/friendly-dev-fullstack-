@@ -1,5 +1,16 @@
 
 import { Link } from 'react-router';
+import type { Route } from './+types/notFound';
+import { buildMeta } from '~/lib/seo';
+
+export function meta({ location }: Route.MetaArgs) {
+  return buildMeta({
+    title: 'Page Not Found – Athanasios Bogiannidis',
+    description: "The page you're looking for doesn't exist.",
+    path: location.pathname,
+    noIndex: true,
+  });
+}
 
 const NotFoundPage = () => {
   return (
