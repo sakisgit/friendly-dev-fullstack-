@@ -11,6 +11,8 @@
     },
     "routeIdToServerBundleId": {
       "root": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/seo/sitemap": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/seo/robots": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/home/index": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/about/index": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
       "routes/contact/index": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
@@ -28,6 +30,20 @@
         "config": {
           "runtime": "nodejs"
         }
+      },
+      "routes/seo/sitemap": {
+        "id": "routes/seo/sitemap",
+        "parentId": "root",
+        "file": "app/routes/seo/sitemap.ts",
+        "path": "sitemap.xml",
+        "config": {}
+      },
+      "routes/seo/robots": {
+        "id": "routes/seo/robots",
+        "parentId": "root",
+        "file": "app/routes/seo/robots.ts",
+        "path": "robots.txt",
+        "config": {}
       },
       "routes/layouts/home": {
         "id": "routes/layouts/home",
@@ -116,6 +132,18 @@
         "file": "root.tsx",
         "path": ""
       },
+      "routes/seo/sitemap": {
+        "id": "routes/seo/sitemap",
+        "parentId": "root",
+        "file": "./routes/seo/sitemap.ts",
+        "path": "sitemap.xml"
+      },
+      "routes/seo/robots": {
+        "id": "routes/seo/robots",
+        "parentId": "root",
+        "file": "./routes/seo/robots.ts",
+        "path": "robots.txt"
+      },
       "routes/layouts/home": {
         "id": "routes/layouts/home",
         "parentId": "root",
@@ -188,6 +216,14 @@
         "path": "",
         "file": "root.tsx",
         "children": [
+          {
+            "file": "./routes/seo/sitemap.ts",
+            "path": "sitemap.xml"
+          },
+          {
+            "file": "./routes/seo/robots.ts",
+            "path": "robots.txt"
+          },
           {
             "file": "./routes/layouts/home.tsx",
             "children": [
