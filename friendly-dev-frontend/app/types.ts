@@ -10,6 +10,9 @@ export type Project = {
   category: string;
   featured: boolean;
   inProgress?: boolean;
+  githubUrl?: string;
+  techStack: string[];
+  highlights: string[];
 };
 
 export type Post = {
@@ -54,6 +57,9 @@ export type StrapiProject = {
   category: string;
   featured: boolean;
   inProgress?: boolean;
+  githubUrl?: string | null;
+  techStack?: string | null;
+  highlights?: string | null;
 };
 
 export type StrapiPost = {

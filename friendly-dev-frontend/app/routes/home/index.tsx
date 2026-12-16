@@ -11,7 +11,7 @@ import type {
   StrapiProject,
   StrapiPost,
 } from "~/types";
-import { getApiUrl, getImageUrl } from "~/lib/api";
+import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 
 
 export function meta({}: Route.MetaArgs) {
@@ -55,6 +55,9 @@ export async function loader({
       category: item.category,
       featured: item.featured,
       inProgress: item.inProgress ?? false,
+      githubUrl: item.githubUrl ?? undefined,
+      techStack: parseTechStack(item.techStack),
+      highlights: parseHighlights(item.highlights),
     });
 
     const projects = projectsJson.data.map(toProject).filter((p) => !p.inProgress);

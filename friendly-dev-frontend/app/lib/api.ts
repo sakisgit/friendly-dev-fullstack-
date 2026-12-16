@@ -19,3 +19,18 @@ export function getImageUrl(url?: string | null): string {
   if (!url) return FALLBACK_IMAGE;
   return url.replace(LEGACY_CLOUDINARY_CLOUD, CLOUDINARY_CLOUD);
 }
+
+// "React, Node.js, MongoDB" -> ["React", "Node.js", "MongoDB"]
+export function parseTechStack(value?: string | null): string[] {
+  if (!value) return [];
+  return value.split(",").map((s) => s.trim()).filter(Boolean);
+}
+
+// One highlight per line; leading "-" / "•" bullets are stripped.
+export function parseHighlights(value?: string | null): string[] {
+  if (!value) return [];
+  return value
+    .split(/\r?\n/)
+    .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
+    .filter(Boolean);
+}

@@ -3,7 +3,7 @@ import type {Route} from "./+types/details";
 import type { Project, StrapiProject } from "~/types";
 import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router";
-import { getApiUrl, getImageUrl } from "~/lib/api";
+import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 import InProgressBadge from "~/components/InProgressBadge";
 
 export async function loader({
@@ -45,6 +45,9 @@ export async function loader({
         category: p.category,
         featured: p.featured,
         inProgress: p.inProgress ?? false,
+        githubUrl: p.githubUrl ?? undefined,
+        techStack: parseTechStack(p.techStack),
+        highlights: parseHighlights(p.highlights),
     };
 
     return project;

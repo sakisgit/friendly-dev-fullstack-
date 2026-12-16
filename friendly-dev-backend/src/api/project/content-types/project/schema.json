@@ -51,6 +51,15 @@
     "inProgress": {
       "type": "boolean",
       "default": false
+    },
+    "githubUrl": {
+      "type": "string"
+    },
+    "techStack": {
+      "type": "string"
+    },
+    "highlights": {
+      "type": "text"
     }
   }
 }
