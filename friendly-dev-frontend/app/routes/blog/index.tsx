@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import type { Route } from "./+types/index";
+import { buildMeta } from "~/lib/seo";
 import type { PostMeta, StrapiResponse, StrapiPost } from "~/types";
 import PostCard from "~/components/PostCard";
 import Pagination from "~/components/Pagination";
@@ -8,10 +9,11 @@ import PostFilter from "~/components/PostFilter";
 import { getApiUrl, getImageUrl } from "~/lib/api";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab | Blog" },
-    { name: "description", content: "Custom website development" },
-  ];
+  return buildMeta({
+    title: "Blog – Athanasios Bogiannidis",
+    description: "Articles and notes on web development, React and full-stack topics.",
+    path: "/blog",
+  });
 }
 
 

@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import type { Route } from './+types/index';
+import { buildMeta } from "~/lib/seo";
 import type { Project, StrapiProject, StrapiResponse } from '~/types';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
@@ -8,10 +9,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { getApiUrl, getImageUrl, parseHighlights, parseTechStack } from '~/lib/api';
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab | Projects" },
-    { name: "description", content: "My website project portfolio" },
-  ];
+  return buildMeta({
+    title: "Projects – Athanasios Bogiannidis",
+    description: "Web projects I've designed and built, from idea to deployment.",
+    path: "/projects",
+  });
 }
 
 export async function loader({ request }: Route.LoaderArgs): Promise<{ projects: Project[] }>{

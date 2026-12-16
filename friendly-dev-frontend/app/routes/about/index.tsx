@@ -3,13 +3,15 @@
 
 
 import type { Route } from "./+types/index";
+import { buildMeta } from "~/lib/seo";
 import { FaCode, FaServer, FaDatabase, FaTools, FaRobot, FaPuzzlePiece } from "react-icons/fa";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sakis Dev Lab | About" },
-    { name: "description", content: "Custom website development" },
-  ];
+  return buildMeta({
+    title: "About – Athanasios Bogiannidis",
+    description: "Who I am, how I work and the technologies I use as a junior full-stack developer.",
+    path: "/about",
+  });
 }
 
 const techGroups = [
