@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { getApiUrl, getImageUrl, getOgImageUrl, parseHighlights, parseTechStack } from "~/lib/api";
 import InProgressBadge from "~/components/InProgressBadge";
 import TechBadges from "~/components/TechBadges";
+import ImageLightbox from "~/components/ImageLightbox";
 import { buildMeta, truncateDescription } from "~/lib/seo";
 
 export function meta({ data, location }: Route.MetaArgs) {
@@ -28,7 +29,7 @@ export function meta({ data, location }: Route.MetaArgs) {
 export async function loader({
     request, 
     params,
-}:Route.LoaderArgs):Promise<Project & { ogImage: string }> {
+}:Route.LoaderArgs):Promise<Project & { ogImage: string; fullImage: string }> {
     const apiUrl = getApiUrl();
     const documentId = params.documentId;
 
@@ -69,7 +70,11 @@ export async function loader({
         highlights: parseHighlights(p.highlights),
     };
 
-    return { ...project, ogImage: getOgImageUrl(p.image) };
+    return {
+        ...project,
+        ogImage: getOgImageUrl(p.image),
+        fullImage: getImageUrl(p.image?.url ?? rawImageUrl),
+    };
 };
 
 export function HydrateFallback() {
@@ -96,10 +101,10 @@ const ProjectDetailsPage = ({loaderData}:Route.ComponentProps) => {
 
         <div className="grid gap-8 md:grid-cols-2 items-start">
             <div>
-                <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full rounded-lg shwdow-md"
+                <ImageLightbox
+                    src={project.image}
+                    fullSrc={project.fullImage}
+                    alt={project.title}
                 />
             </div>
                 
