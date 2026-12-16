@@ -17,7 +17,7 @@ const LatestPosts = ({ posts, limit = 3 }:LatestPostsProps) => {
   const latest = sorted.slice(0, limit);
 
   return (
-    <section className='max-w-6xl mx-auto px-6 py-12'>
+    <section className='max-w-6xl mx-auto px-6 pt-12'>
       <h2 className='text-2xl font-bold mb-6 text-white'>
         🆕 Latest Posts
       </h2>
