@@ -5,5 +5,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import devtoolsJson from 'vite-plugin-devtools-json';
 
 export default defineConfig({
+  // Expose SITE_URL (used for canonical, Open Graph and sitemap URLs) alongside VITE_* vars.
+  envPrefix: ["VITE_", "SITE_URL"],
   plugins: [tailwindcss(), reactRouter(), tsconfigPaths(),devtoolsJson()],
 });
