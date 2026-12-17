@@ -69,7 +69,7 @@ const BlogPostDetailsPage = ({ loaderData }: Route.ComponentProps) => {
       <img
         src={post.image}
         alt={post.title}
-        className='w-full h-64 object-cover mb-4'
+        className='w-full aspect-[3/2] object-cover rounded-lg mb-4'
       />
 
       <div className='prose prose-invert max-w-none mb-12' dangerouslySetInnerHTML={{ __html: body }} />
